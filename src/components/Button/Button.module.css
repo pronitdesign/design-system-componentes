@@ -1,0 +1,120 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--height-component);
+  padding: 0 16px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-tight);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Variants */
+.cta {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border-color: var(--color-primary);
+}
+
+.cta:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+.cta:active:not(:disabled) {
+  background-color: var(--color-primary-active);
+  border-color: var(--color-primary-active);
+}
+
+.secondary {
+  background-color: transparent;
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.secondary:hover:not(:disabled) {
+  background-color: rgba(255, 89, 89, 0.05);
+}
+
+.secondary:active:not(:disabled) {
+  background-color: rgba(255, 89, 89, 0.1);
+}
+
+.link-text {
+  background-color: transparent;
+  color: var(--color-primary);
+  border-color: transparent;
+  padding: 0 4px;
+  height: auto;
+}
+
+.link-text:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+/* Sizes */
+.size-sm {
+  height: 40px;
+  padding: 0 12px;
+  font-size: var(--font-size-sm);
+}
+
+.size-md {
+  height: var(--height-component);
+  padding: 0 16px;
+  font-size: var(--font-size-base);
+}
+
+.size-lg {
+  height: 56px;
+  padding: 0 24px;
+  font-size: var(--font-size-base);
+}
+
+.size-sm.link-text,
+.size-lg.link-text {
+  height: auto;
+  padding: 0 4px;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.loading {
+  pointer-events: none;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.spinner {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
